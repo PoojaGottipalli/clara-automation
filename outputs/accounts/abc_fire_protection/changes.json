@@ -1,0 +1,28 @@
+{
+    "account_id": "abc_fire_protection",
+    "changes": [
+        {
+            "field": "business_hours",
+            "old": {
+                "raw_text": "Monday to Friday 9am to 5pm EST"
+            },
+            "new": {
+                "raw_text": "Monday to Friday 8am to 6pm EST"
+            }
+        },
+        {
+            "field": "emergency_routing_rules",
+            "old": {},
+            "new": {
+                "rule": "the phone tree"
+            }
+        },
+        {
+            "field": "call_transfer_rules",
+            "old": {},
+            "new": {
+                "timeout_seconds": 90
+            }
+        }
+    ]
+}

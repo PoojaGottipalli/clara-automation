@@ -1,0 +1,22 @@
+{
+    "account_id": "abc_fire_protection",
+    "company_name": "ABC Fire Protection",
+    "business_hours": {
+        "raw_text": "Monday to Friday 8am to 6pm EST"
+    },
+    "office_address": "",
+    "services_supported": [],
+    "emergency_definition": [],
+    "emergency_routing_rules": {
+        "rule": "the phone tree"
+    },
+    "non_emergency_routing_rules": {},
+    "call_transfer_rules": {
+        "timeout_seconds": 90
+    },
+    "integration_constraints": [],
+    "after_hours_flow_summary": "",
+    "office_hours_flow_summary": "",
+    "questions_or_unknowns": [],
+    "notes": "Generated from demo transcript"
+}

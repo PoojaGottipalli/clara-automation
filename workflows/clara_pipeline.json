@@ -1,0 +1,127 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "0f47229b-f653-4903-97b1-005976e2f385",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  {\n    step: \"extract_demo\",\n    description: \"Generate v1 account memo from demo transcripts\"\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "25003c7b-0694-4627-8943-218b7637ad71",
+      "name": "extract_demo.py"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  {\n    step: \"apply_patch\",\n    description: \"Apply onboarding updates and create v2 account memo\"\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "00e4f76c-4db4-4fc4-9f56-51c4610758d0",
+      "name": "apply_patch.py"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  {\n    step: \"generate_agent\",\n    description: \"Generate agent_spec.json for v1 and v2\"\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        624,
+        0
+      ],
+      "id": "889d76ce-f1e4-45b3-a3de-fcb5d55b3efe",
+      "name": "generate_agent.py"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  {\n    step: \"generate_changelog\",\n    description: \"Compare v1 and v2 and generate changes.json\"\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        832,
+        0
+      ],
+      "id": "8909b018-7a86-4a14-8f41-ef3c72573aec",
+      "name": "generate_changelog.py"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "extract_demo.py",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "extract_demo.py": {
+      "main": [
+        [
+          {
+            "node": "apply_patch.py",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "apply_patch.py": {
+      "main": [
+        [
+          {
+            "node": "generate_agent.py",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "generate_agent.py": {
+      "main": [
+        [
+          {
+            "node": "generate_changelog.py",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "b8da8d00-2e5f-447e-aa42-c4accbdcbba2",
+  "meta": {
+    "instanceId": "705d24211eec3e09b118efa3f90c8e3d0117458e13c4b0deb8b3d52939874b95"
+  },
+  "id": "RbV4BAUBTZO6rztA",
+  "tags": []
+}
